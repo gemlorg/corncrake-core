@@ -1,0 +1,9 @@
+node_modules
+artifacts
+cache
+coverage
+deployments
+contracts/vendor
+# TODO: run prettier on these two, separate PR
+contracts/deprecated
+contracts/vesting/TeamVesting.sol

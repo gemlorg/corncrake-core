@@ -1,0 +1,4 @@
+node_modules
+contracts/vendor
+contracts/deprecated
+contracts/mocks

@@ -1,0 +1,10 @@
+node_modules/
+artifacts/
+cache/
+coverage/
+coverage.json
+gas-report.txt
+deployments/
+config/remote.js
+.env
+.DS_Store

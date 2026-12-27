@@ -1,0 +1,10 @@
+{
+  "printWidth": 120,
+  "trailingComma": "es5",
+  "overrides": [
+    {
+      "files": "*.sol",
+      "options": { "tabWidth": 4, "singleQuote": false, "explicitTypes": "preserve" }
+    }
+  ]
+}
