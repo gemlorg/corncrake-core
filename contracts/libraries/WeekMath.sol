@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity >=0.6.12 <0.9.0;
+pragma solidity 0.8.19;
 
 /// @dev Weeks are counted from the unix epoch, so they roll over on Thursday 00:00 UTC.
 library WeekMath {

@@ -41,8 +41,7 @@
     "solidity-coverage": "0.8.2"
   },
   "dependencies": {
-    "@openzeppelin/contracts": "3.4.2",
-    "@openzeppelin/contracts-v4": "npm:@openzeppelin/contracts@4.9.6"
+    "@openzeppelin/contracts": "4.9.6"
   },
   "resolutions": {
     "@types/minimatch": "3.0.5",

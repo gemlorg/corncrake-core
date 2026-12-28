@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/math/SafeMath.sol";
+import "@openzeppelin/contracts/utils/math/SafeMath.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import "@openzeppelin/contracts/token/ERC20/SafeERC20.sol";
-import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-import "@openzeppelin/contracts/utils/SafeCast.sol";
+import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+import "@openzeppelin/contracts/utils/math/SafeCast.sol";
 import "../interfaces/IFeeDistributor.sol";
 import "../interfaces/IRewardVester.sol";
 import "../interfaces/IVoteLock.sol";
@@ -58,13 +58,13 @@ contract RewardVester is IRewardVester, Ownable, ReentrancyGuard {
         IERC20 token_,
         IVoteLock voteLock_,
         IFeeDistributor feeDistributor_
-    ) public {
+    ) {
         token = token_;
         voteLock = voteLock_;
         feeDistributor = feeDistributor_;
         // both only ever pull what we tell them to
-        token_.safeApprove(address(voteLock_), uint256(-1));
-        token_.safeApprove(address(feeDistributor_), uint256(-1));
+        token_.safeApprove(address(voteLock_), type(uint256).max);
+        token_.safeApprove(address(feeDistributor_), type(uint256).max);
     }
 
     function setFarm(address farm_) external onlyOwner {

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/math/SafeMath.sol";
+import "@openzeppelin/contracts/utils/math/SafeMath.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import "@openzeppelin/contracts/utils/Pausable.sol";
+import "@openzeppelin/contracts/security/Pausable.sol";
 import "../interfaces/IBonusStream.sol";
 import "../interfaces/ICrakeFarm.sol";
 
@@ -53,7 +53,7 @@ abstract contract FarmAdmin is ICrakeFarm, Ownable, Pausable {
         massUpdatePools();
         poolExists[address(stakeToken)] = true;
         totalAllocPoint = totalAllocPoint.add(allocPoint);
-        poolInfo.push(PoolInfo(stakeToken, allocPoint, block.timestamp, 0, 0, 0, IBonusStream(0)));
+        poolInfo.push(PoolInfo(stakeToken, allocPoint, block.timestamp, 0, 0, 0, IBonusStream(address(0))));
         emit PoolAdded(poolInfo.length - 1, address(stakeToken), allocPoint);
     }
 

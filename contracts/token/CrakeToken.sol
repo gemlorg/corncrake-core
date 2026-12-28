@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/drafts/ERC20Permit.sol";
-import "@openzeppelin/contracts/math/SafeMath.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol";
+import "@openzeppelin/contracts/utils/math/SafeMath.sol";
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
 
 /**
  * @title CrakeToken
@@ -25,7 +25,7 @@ contract CrakeToken is ERC20, ERC20Burnable, ERC20Permit, Ownable {
 
     event MinterAllowanceSet(address indexed minter, uint256 allowance);
 
-    constructor(address treasury, uint256 initialSupply) public ERC20("Corncrake", "CRAKE") ERC20Permit("Corncrake") {
+    constructor(address treasury, uint256 initialSupply) ERC20("Corncrake", "CRAKE") ERC20Permit("Corncrake") {
         _mintCapped(treasury, initialSupply);
     }
 

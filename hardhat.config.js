@@ -24,14 +24,7 @@ if (RPC_URL) {
 
 module.exports = {
   networks,
-  solidity: {
-    compilers: [
-      // everything up to and including the farm
-      { version: "0.6.12", settings: { optimizer: { enabled: true, runs: 200 } } },
-      // FeeDistributor and BonusStream
-      { version: "0.8.19", settings: { optimizer: { enabled: true, runs: 1000 } } },
-    ],
-  },
+  solidity: { version: "0.8.19", settings: { optimizer: { enabled: true, runs: 200 } } },
   gasReporter: {
     enabled: Boolean(REPORT_GAS),
     excludeContracts: ["mocks/", "deprecated/"],

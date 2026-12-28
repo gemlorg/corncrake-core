@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.6.12;
-pragma experimental ABIEncoderV2;
+pragma solidity 0.8.19;
 
-import "@openzeppelin/contracts/math/SafeMath.sol";
+import "@openzeppelin/contracts/utils/math/SafeMath.sol";
 import "../farm/CrakeFarm.sol";
 import "../interfaces/IBonusStream.sol";
 import "../interfaces/IVoteLock.sol";
@@ -40,7 +39,7 @@ contract FarmLens {
 
     CrakeFarm public immutable farm;
 
-    constructor(CrakeFarm _farm) public {
+    constructor(CrakeFarm _farm) {
         farm = _farm;
     }
 

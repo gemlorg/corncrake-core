@@ -26,8 +26,7 @@ Whoever locks CRAKE gets a bigger share of the farm rewards and a share of the p
 More detail is in [docs/architecture.md](docs/architecture.md), and what the owner can do in
 [docs/operations.md](docs/operations.md).
 
-Most of the code is Solidity 0.6.12 with OpenZeppelin 3.4. `FeeDistributor` and `BonusStream` are newer and use
-0.8.19 with OpenZeppelin 4.9, which is installed next to the old one as `@openzeppelin/contracts-v4`.
+The code is Solidity 0.8.19 with OpenZeppelin 4.9.
 
 ## Setup
 
@@ -50,7 +49,7 @@ yarn compile
 yarn test
 ```
 
-The first compile downloads the two compilers, so it needs a network connection. Hardhat prints a warning that
+The first compile downloads the compiler, so it needs a network connection. Hardhat prints a warning that
 0.8.19 is not fully supported. That only affects its stack traces.
 
 ## Other commands
@@ -82,7 +81,7 @@ copy `config/remote.example.js` to `config/remote.js`, copy `.env.example` to `.
 
 `contracts/vendor` has unmodified copies of
 
-- `abdk/ABDKMath64x64.sol` from abdk-libraries-solidity 2.4.0 (BSD-4-Clause)
+- `abdk/ABDKMath64x64.sol` from abdk-libraries-solidity 3.0.0 (BSD-4-Clause)
 - `uniswap/TransferHelper.sol` from @uniswap/lib 1.1.4 (GPL-3.0-or-later)
 
 ## License

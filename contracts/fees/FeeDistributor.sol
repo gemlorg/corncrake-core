@@ -2,11 +2,11 @@
 
 pragma solidity 0.8.19;
 
-import {Ownable} from "@openzeppelin/contracts-v4/access/Ownable.sol";
-import {ReentrancyGuard} from "@openzeppelin/contracts-v4/security/ReentrancyGuard.sol";
-import {IERC20} from "@openzeppelin/contracts-v4/token/ERC20/IERC20.sol";
-import {SafeERC20} from "@openzeppelin/contracts-v4/token/ERC20/utils/SafeERC20.sol";
-import {Math} from "@openzeppelin/contracts-v4/utils/math/Math.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 import {IFeeDistributor} from "../interfaces/IFeeDistributor.sol";
 import {IVoteLock} from "../interfaces/IVoteLock.sol";
 import {WeekMath} from "../libraries/WeekMath.sol";

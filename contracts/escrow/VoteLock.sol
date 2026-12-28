@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/math/SafeMath.sol";
+import "@openzeppelin/contracts/utils/math/SafeMath.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import "@openzeppelin/contracts/token/ERC20/SafeERC20.sol";
-import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-import "@openzeppelin/contracts/utils/SafeCast.sol";
+import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+import "@openzeppelin/contracts/utils/math/SafeCast.sol";
 import "../interfaces/IVoteLock.sol";
 import "../libraries/WeekMath.sol";
 
@@ -63,7 +63,7 @@ contract VoteLock is IVoteLock, Ownable, ReentrancyGuard {
     event Withdrawn(address indexed user, uint256 amount);
     event Unlocked();
 
-    constructor(IERC20 token_) public {
+    constructor(IERC20 token_) {
         token = token_;
         epoch = WeekMath.current().add(1);
     }

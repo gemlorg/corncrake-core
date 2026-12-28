@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/math/Math.sol";
-import "@openzeppelin/contracts/math/SafeMath.sol";
+import "@openzeppelin/contracts/utils/math/Math.sol";
+import "@openzeppelin/contracts/utils/math/SafeMath.sol";
 import "./EmissionCurve.sol";
 import "../interfaces/ICrakeToken.sol";
 import "../interfaces/IEmissionsController.sol";
@@ -29,7 +29,7 @@ contract EmissionsController is IEmissionsController, Ownable {
     EmissionCurve.Curve public curve;
 
     /// @notice No emissions after this moment.
-    uint256 public endTime = uint256(-1);
+    uint256 public endTime = type(uint256).max;
 
     address public farm;
     address public treasury;
@@ -47,7 +47,7 @@ contract EmissionsController is IEmissionsController, Ownable {
         uint256 initialRate,
         uint256 decayBps,
         uint256 farmBps_
-    ) public {
+    ) {
         require(start >= block.timestamp, "Emissions: start in the past");
         require(decayBps > 0 && decayBps < BPS, "Emissions: bad decay");
         require(farmBps_ <= BPS, "Emissions: bad farm share");

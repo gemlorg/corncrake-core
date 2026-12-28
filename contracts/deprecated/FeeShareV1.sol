@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-pragma solidity 0.6.12;
+pragma solidity 0.8.19;
 
-import '@openzeppelin/contracts/math/SafeMath.sol';
+import '@openzeppelin/contracts/utils/math/SafeMath.sol';
 import '@openzeppelin/contracts/token/ERC20/IERC20.sol';
 import '../vendor/uniswap/TransferHelper.sol';
 
@@ -26,7 +26,7 @@ contract FeeShareV1 {
     event FeesAdded(uint amount);
     event FeesPaid(address indexed user, uint amount);
 
-    constructor(address _crake, address _feeToken) public {
+    constructor(address _crake, address _feeToken) {
         require(_crake != _feeToken, 'FeeShare: SAME_TOKEN');
         crake = _crake;
         feeToken = _feeToken;
